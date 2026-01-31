@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POOLSiDE Mobile OS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'VT323', monospace;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  color: #00ff9c;
+  overflow: hidden;
+}
+
+/* BOOT */
+#boot {
+  position: fixed;
+  inset: 0;
+  padding: 30px;
+  font-size: 22px;
+}
+
+#boot small {
+  opacity: 0.6;
+}
+
+/* DESKTOP */
+#desktop {
+  display: none;
+  height: 100vh;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3,#65c7f7);
+  color: white;
+}
+
+/* ICONS */
+.icon {
+  width: 90px;
+  margin: 30px auto;
+  text-align: center;
+  font-size: 36px;
+}
+
+/* WINDOWS */
+.window {
+  position: fixed;
+  inset: 10%;
+  background: rgba(255,255,255,0.25);
+  border: 2px solid white;
+  display: none;
+  backdrop-filter: blur(8px);
+}
+
+.titlebar {
+  background: hotpink;
+  color: black;
+  padding: 10px;
+  font-size: 22px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.content {
+  padding: 15px;
+  font-size: 20px;
+}
+
+/* TASKBAR */
+.taskbar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.6);
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+}
+
+button {
+  background: black;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  font-size: 18px;
+}
+
+/* iframe polish */
+iframe {
+  border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="boot" onclick="enterOS()">
+  <p>POOLSiDE OS</p>
+  <p>Optimizing for touch display...</p>
+  <br>
+  <small>(tap anywhere to continue)</small>
+</div>
+
+<div id="desktop">
+
+  <div class="icon" onclick="openWin('radio')">📻<div>Radio</div></div>
+  <div class="icon" onclick="openWin('about')">💾<div>About</div></div>
+
+  <!-- RADIO WINDOW (WITH YOUR TRACK) -->
+  <div class="window" id="radio">
+    <div class="titlebar">
+      📻 Radio
+      <button onclick="closeWin('radio')">✕</button>
+    </div>
+
+    <div class="content">
+      <iframe
+        width="100%"
+        height="166"
+        scrolling="no"
+        frameborder="no"
+        allow="autoplay"
+        src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/pseudo-438070206/eyee&color=%23ff69b4&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- ABOUT WINDOW -->
+  <div class="window" id="about">
+    <div class="titlebar">
+      💾 About
+      <button onclick="closeWin('about')">✕</button>
+    </div>
+    <div class="content">
+      <p>A retro summer OS.</p>
+      <p>Built for phones.</p>
+    </div>
+  </div>
+
+  <div class="taskbar">
+    <span>🌴 POOLSiDE</span>
+    <span>tap Radio to play</span>
+  </div>
+
+</div>
+
+<script>
+/* ENTER OS */
+function enterOS() {
+  document.getElementById("boot").style.display = "none";
+  document.getElementById("desktop").style.display = "block";
+}
+
+/* AUTO BOOT */
+setTimeout(enterOS, 2500);
+
+/* WINDOWS */
+function openWin(id) {
+  document.getElementById(id).style.display = "block";
+}
+function closeWin(id) {
+  document.getElementById(id).style.display = "none";
+}
+</script>
+
+</body>
+</html>
